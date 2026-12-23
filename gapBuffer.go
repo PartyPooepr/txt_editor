@@ -1,9 +1,5 @@
 package main
 
-import (
-	"fmt"
-)
-
 // traditional way of creating a new gapbuffer
 type GapBuffer struct {
 	buf      []rune
@@ -109,10 +105,10 @@ func (gb *GapBuffer) String() string {
 	return string(res)
 }
 
-func main() {
-	gb := NewGapBuffer(16)
-	gb.Insert("This is some progress!")
-	gb.MoveCursor(5)
-	gb.Insert("TOTOT")
-	fmt.Println(gb.String())
-}
+// func main() {
+// 	gb := NewGapBuffer(16)
+// 	gb.Insert("This is some progress!")
+// 	gb.MoveCursor(5)
+// 	gb.Insert("TOTOT")
+// 	fmt.Pri2ntln(gb.String())
+// }
