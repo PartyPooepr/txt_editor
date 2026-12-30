@@ -66,7 +66,7 @@ func (gb *GapBuffer) MoveCursor(pos int) {
 		gb.gapStart -= shift
 		gb.gapEnd -= shift
 	} else if pos > gb.gapStart { // shift text that was after the gap to before the gap
-		shift := pos - gb.gapEnd // gb.gapEnd or gb.gapStart?
+		shift := pos - gb.gapStart // gb.gapEnd or gb.gapStart? it was gb.gapStart lets goooo
 		copy(gb.buf[gb.gapStart:gb.gapStart+shift], gb.buf[gb.gapEnd:gb.gapEnd+shift])
 		gb.gapStart += shift
 		gb.gapEnd += shift
