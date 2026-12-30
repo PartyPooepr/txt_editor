@@ -4,6 +4,7 @@ import (
 	"os"
 
 	"gioui.org/app"
+	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/unit"
 	"gioui.org/widget"
@@ -40,9 +41,24 @@ func main() {
 			case app.FrameEvent:
 				gtx := app.NewContext(&ops, eventType)
 
-				btn := material.Button(th, &startButton, "Start")
-
-				btn.Layout(gtx)
+				layout.Flex{
+					// vertical alignment of button
+					Axis: layout.Vertical,
+					// empty space is left at the top
+					Spacing: layout.SpaceStart,
+				}.Layout(gtx,
+					// one rigid to hold a button
+					layout.Rigid(
+						func(gtx layout.Context) layout.Dimensions {
+							btn := material.Button(th, &startButton, "Start")
+							return btn.Layout(gtx)
+						},
+					),
+					// another rigid to hold empty spacer
+					layout.Rigid(
+						layout.Spacer{Height: unit.Dp(25)}.Layout,
+					),
+				)
 
 				eventType.Frame(gtx.Ops)
 
